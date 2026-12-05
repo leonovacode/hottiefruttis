@@ -1,0 +1,41 @@
+Hottie Fruttie by U2U - third-party components
+==============================================
+
+IMPORTANT: the research stage of the brief (reading Surge XT / Vital / Odin 2 / chowdsp / Faust
+repositories and their licence files) could NOT be performed while this project was written,
+because the authoring environment had no internet access. Nothing was copied from those projects.
+Everything below is what the project really uses. Verify the licence texts yourself before release.
+
+1. JUCE 8.0.4  (fetched by CMake at build time, https://github.com/juce-framework/JUCE)
+   Licence: dual - AGPLv3, or a paid commercial licence from Raw Material Software.
+   Consequence: if you distribute the plugin binary built with JUCE under AGPLv3, you must also
+   offer the complete source code of the plugin under AGPLv3. For closed-source distribution you
+   need a JUCE commercial licence. JUCE bundles its own third-party code (e.g. VST3 SDK headers,
+   zlib, libpng, jpeglib, FLAC, Ogg Vorbis); see JUCE/LICENSE.md and the licence headers inside
+   JUCE/modules for the exact terms of each.
+   The VST3 interface headers are shipped inside JUCE. Steinberg published the VST3 SDK under MIT
+   from SDK 3.8; check which version your pinned JUCE tag bundles and keep Steinberg's notice.
+   "VST" is a trademark of Steinberg Media Technologies GmbH.
+
+2. Hilbert-transform allpass coefficients (Source/Engine/Effects.cpp)
+   Coefficient values come from Olli Niemitalo's published "Hilbert transformer" design
+   (yehar.com, "Hilbert Transformer" page, 2003). Only the numbers (a mathematical design result)
+   are used; the surrounding code is original. Pairing of delay/path was determined by measurement
+   (49 dB image rejection, see Tests/engine_test.cpp).
+
+3. Reverb structure (Source/Engine/Effects.*)
+   Comb + allpass topology in the style of Freeverb (Jezar, public domain). Code is original;
+   the delay lengths are the well-known public Freeverb tunings.
+
+4. State variable filter (Source/Engine/Dsp.h)
+   Topology-preserving-transform SVF as described in Andrew Simper's (Cytomic) public technical
+   notes. Implementation is original.
+
+5. Build/installer tooling (not distributed inside the plugin)
+   - CMake (BSD-3-Clause), Microsoft Visual C++ toolchain (static CRT, no redistributable needed)
+   - Inno Setup 6 (Jordan Russell / Martijn Laan licence; the generated setup.exe may be
+     distributed freely). Its Russian/English wizard language files are used.
+
+No wavetables, samples or presets from other products are included. All wavetables are
+computed at start-up from simple harmonic recipes in Source/Engine/WaveTables.cpp.
+Example presets in /Presets were produced by this project's own generator.

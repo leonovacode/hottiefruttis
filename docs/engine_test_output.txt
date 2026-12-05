@@ -1,0 +1,31 @@
+[1] wavetables
+  max |sample| over all tables = 0.960
+[2] Hilbert frequency shifter (1 kHz in, +200 Hz shift)
+  1200 Hz: 0.0035   800 Hz: 1.0000   image rejection = 49.0 dB
+[3] generation stability: 8 categories x 40 seeds, plain + all macros at 1.0
+  SYNTH      silent renders:  0/80   peak 0.98
+  PLUCK      silent renders:  2/80   peak 0.85
+  BASS       silent renders:  0/80   peak 1.00
+  PAD        silent renders:  2/80   peak 0.98
+  LEAD       silent renders:  0/80   peak 1.00
+  TEXTURE    silent renders:  4/80   peak 0.99
+  FX         silent renders:  3/80   peak 1.00
+  PERCUSSION silent renders:  1/80   peak 0.71
+  total renders 640, silent 12, worst peak 1.000, worst |DC| 0.0820
+[4] release tails end (voice frees itself)
+[5] sample modes with a synthetic kick (plus 3 s noise burst)
+  analysis: len 0.60s peak 0.99 rms 0.244 bright 0.00 decay 0.33s percussive=1
+  SIMILAR   silent  0/20  peak 0.39
+  MUTATE    silent  0/20  peak 0.49
+  EXTREME   silent  0/20  peak 0.63
+  LIQUID    silent  0/20  peak 0.41
+  METALLIC  silent  0/20  peak 0.58
+  (source buffer is read-only inside the engine; checksum 42.3337)
+[6] mutate / undo-style invariants
+  max param change after MUTATE(0.2) = 0.100
+[7] engine-only CPU timing on THIS sandbox (not Ableton, not Windows)
+  PAD, 8 voices held + FX          20 s audio in 0.637 s  -> 3.18 % of one core
+  PLUCK, 8-note repeating chords   20 s audio in 0.694 s  -> 3.47 % of one core
+  TEXTURE, 16 voices + FX          20 s audio in 1.483 s  -> 7.41 % of one core
+
+ALL CHECKS PASSED (0 failures)
