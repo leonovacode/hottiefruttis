@@ -1,0 +1,29 @@
+name: build-windows
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build VST3 (Release)
+        run: cmake --build build --config Release --target HottieFruttie_VST3 --parallel
+      - name: Engine self-test
+        run: |
+          cmake --build build --config Release --target engine_test
+          build\Release\engine_test.exe
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\HottieFruttie.iss'
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: HottieFruttie-Windows
+          path: |
+            dist/*.exe
+            build/HottieFruttie_artefacts/Release/VST3/**
